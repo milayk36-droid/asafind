@@ -1,0 +1,1 @@
+Phase 6 livree : AuthRepository, Login/Register/Forgot branches Supabase, Profile avec deconnexion/suppression, 2 Edge Functions serveur, migration auth_helpers. Tests voir PHASE6_GUIDE_AUTH.md. Prochaine : Phase 7 Moteur de recherche.

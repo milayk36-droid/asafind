@@ -1,0 +1,1 @@
+Phase 10 livree : 4 fichiers de tests (unitaires + widgets), CI GitHub Actions (pub get, analyze, test, build APK), checklist publication Android/iOS, politique de confidentialite, guide tests. Projet COMPLET : 10 phases. Prochaine : lancement beta (Test interne Play / TestFlight) puis publication.

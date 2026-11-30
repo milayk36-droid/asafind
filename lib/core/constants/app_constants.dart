@@ -1,0 +1,1 @@
+class AppConstants { static const appName='AsaFind'; static const defaultCountry='Madagascar'; static const cities=['Antananarivo','Toamasina','Mahajanga','Fianarantsoa','Antsirabe','Toliara','Antsiranana']; }

@@ -1,0 +1,2 @@
+import 'package:flutter/material.dart';
+class AsaLoading extends StatelessWidget { const AsaLoading({super.key}); @override Widget build(BuildContext context)=> const Center(child: CircularProgressIndicator()); }

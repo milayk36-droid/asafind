@@ -1,0 +1,8 @@
+import 'package:flutter/material.dart';
+import '../../core/widgets/asa_text_field.dart';
+import '../../data/repositories/notifications_repository.dart';
+import '../../data/models/search_filter.dart';
+class AlertsScreen extends StatefulWidget { const AlertsScreen({super.key}); @override State<AlertsScreen> createState()=>_S(); }
+class _S extends State<AlertsScreen> { final kw=TextEditingController(); final loc=TextEditingController(); bool loading=false;
+  Future<void> _save() async { setState(()=>loading=true); try{ await NotificationsRepository().createAlert(keywords: kw.text.trim(), location: loc.text.trim().isEmpty? null : loc.text.trim()); if(mounted){ ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Alerte creee. Vous serez notifie des nouvelles offres.'))); Navigator.pop(context); } }catch(e){ if(mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Connectez-vous pour creer une alerte.'))); } finally{ setState(()=>loading=false); } }
+  @override Widget build(BuildContext context)=> Scaffold(appBar: AppBar(title: const Text('Creer une alerte')), body: Padding(padding: const EdgeInsets.all(20), child: Column(children:[AsaTextField(label: 'Mot-cle', controller: kw, hint: 'ex: Flutter'), const SizedBox(height: 14), AsaTextField(label: 'Ville (optionnel)', controller: loc), const SizedBox(height: 20), ElevatedButton(onPressed: loading? null : _save, child: Text(loading? 'Creation...' : 'Creer l\'alerte')), const SizedBox(height: 12), const Text('Vous recevrez une notification quand une nouvelle offre correspondra.', style: TextStyle(color: Colors.grey, fontSize: 12))]))); }

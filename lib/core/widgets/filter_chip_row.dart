@@ -1,0 +1,2 @@
+import 'package:flutter/material.dart';
+class FilterChipRow extends StatelessWidget { final List<String> items; final String? selected; final ValueChanged<String> onSelected; const FilterChipRow({super.key, required this.items, this.selected, required this.onSelected}); @override Widget build(BuildContext context)=> SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: items.map((e)=> Padding(padding: const EdgeInsets.only(right: 8), child: FilterChip(label: Text(e), selected: selected==e, onSelected: (_)=> onSelected(e)))).toList())); }

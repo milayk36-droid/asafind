@@ -1,0 +1,5 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../app/theme/app_colors.dart';
+class SplashScreen extends StatefulWidget { const SplashScreen({super.key}); @override State<SplashScreen> createState()=>_S(); }
+class _S extends State<SplashScreen> { @override void initState(){ super.initState(); Future.delayed(const Duration(milliseconds: 1400),(){ if(mounted) context.go('/onboarding'); }); } @override Widget build(BuildContext context)=> Scaffold(backgroundColor: AppColors.primary, body: Center(child: Column(mainAxisSize: MainAxisSize.min, children:[Container(width: 84, height: 84, decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(24)), child: const Center(child: Text('A', style: TextStyle(fontSize: 48, fontWeight: FontWeight.w900, color: AppColors.primary)))), const SizedBox(height: 16), const Text('AsaFind', style: TextStyle(color: Colors.white, fontSize: 32, fontWeight: FontWeight.w900)), const Text('Trouvez votre prochaine opportunité', style: TextStyle(color: Colors.white70)), const SizedBox(height: 24), const CircularProgressIndicator(color: Colors.white)]))); }

@@ -1,0 +1,4 @@
+# Supabase CLI config (Phase 5)
+project_id = "asafind"
+[db]
+port = 54322

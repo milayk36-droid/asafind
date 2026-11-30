@@ -1,0 +1,15 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../core/widgets/asa_text_field.dart';
+import '../../data/repositories/auth_repository.dart';
+class ForgotPasswordScreen extends StatefulWidget { const ForgotPasswordScreen({super.key}); @override State<ForgotPasswordScreen> createState()=>_S(); }
+class _S extends State<ForgotPasswordScreen> { int step=0; final id=TextEditingController(); final ans=TextEditingController(); final pw=TextEditingController(); final pw2=TextEditingController(); String question=''; bool loading=false; String? err;
+  Future<void> _getQ() async { setState(()=>loading=true); try{ question=await AuthRepository().getSecurityQuestion(id.text.trim()); setState(()=>step=1); }catch(_){ setState(()=>err='Impossible de recuperer la question.'); } finally{ setState(()=>loading=false); } }
+  Future<void> _reset() async { if(pw.text!=pw2.text){ setState(()=>err='Mots de passe differents.'); return; } setState(()=>loading=true); try{ await AuthRepository().resetPasswordWithSecurityAnswer(identifier: id.text.trim(), answer: ans.text.trim(), newPassword: pw.text); if(mounted){ ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Mot de passe mis a jour. Connectez-vous.'))); context.go('/login'); } }catch(_){ setState(()=>err='Reponse incorrecte ou trop de tentatives. Reessayez dans 15 min.'); } finally{ setState(()=>loading=false); } }
+  @override Widget build(BuildContext context)=> Scaffold(appBar: AppBar(title: const Text('Mot de passe oublie')), body: Padding(padding: const EdgeInsets.all(20), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children:[
+    Text('Etape ${step+1} / 3', style: const TextStyle(color: Colors.grey)), const SizedBox(height: 12),
+    if(err!=null) Padding(padding: const EdgeInsets.only(bottom:12), child: Text(err!, style: const TextStyle(color: Colors.red))),
+    if(step==0) ...[const Text('Saisissez votre pseudo ou email', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)), const SizedBox(height: 16), AsaTextField(label: 'Pseudo ou email', controller: id), const SizedBox(height: 20), ElevatedButton(onPressed: loading? null : _getQ, child: const Text('Continuer'))],
+    if(step==1) ...[const Text('Question de securite', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)), const SizedBox(height: 8), Card(child: Padding(padding: const EdgeInsets.all(16), child: Text(question))), const SizedBox(height: 16), AsaTextField(label: 'Votre reponse', controller: ans), const SizedBox(height: 20), ElevatedButton(onPressed: ()=> setState(()=>step=2), child: const Text('Continuer'))],
+    if(step==2) ...[const Text('Nouveau mot de passe', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)), const SizedBox(height: 16), AsaTextField(label: 'Nouveau mot de passe', controller: pw, obscure: true), const SizedBox(height: 14), AsaTextField(label: 'Confirmer', controller: pw2, obscure: true), const SizedBox(height: 20), ElevatedButton(onPressed: loading? null : _reset, child: const Text('Enregistrer'))],
+  ]))); }

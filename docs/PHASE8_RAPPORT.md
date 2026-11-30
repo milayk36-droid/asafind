@@ -1,0 +1,1 @@
+Phase 8 livree : sync-reliefweb (API officielle, normalisation, dedup, expiration, sync_logs), sync-all-sources, template RSS, ecran Sources externes avec raccourcis legaux, docs. Tests voir PHASE8_SOURCES.md. Prochaine : Phase 9 Favoris + Notifications.

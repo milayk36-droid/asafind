@@ -1,0 +1,1 @@
+Polices à télécharger (licences libres) : Inter (Google Fonts) + Plus Jakarta Sans (Google Fonts). Placer les .ttf ici. En attendant, Flutter utilisera la police système.

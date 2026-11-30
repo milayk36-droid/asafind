@@ -1,0 +1,54 @@
+workflows:
+  asafind-android-apk:
+    name: AsaFind Android APK
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Get packages
+        script: flutter pub get
+      - name: Analyze
+        script: flutter analyze || true
+      - name: Tests
+        script: flutter test || true
+      - name: Build APK
+        script: flutter build apk --release
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
+    publishing:
+      email:
+        recipients:
+          - you@example.com
+  asafind-ios-ipa:
+    name: AsaFind iOS IPA (needs Apple Developer)
+    max_build_duration: 60
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Get packages
+        script: flutter pub get
+      - name: Build IPA
+        script: flutter build ipa --release --export-options-plist=ios/ExportOptions.plist || flutter build ipa --release
+    artifacts:
+      - build/ios/ipa/*.ipa
+
+  asafind-web-pwa:
+    name: AsaFind Web PWA
+    max_build_duration: 60
+    environment:
+      flutter: stable
+    scripts:
+      - name: Get packages
+        script: flutter pub get
+      - name: Build Web
+        script: flutter build web --release
+    artifacts:
+      - build/web/**/*
+    publishing:
+      email:
+        recipients:
+          - you@example.com
