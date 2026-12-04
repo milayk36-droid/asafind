@@ -20,8 +20,13 @@ class JobRepository {
     }
   }
 
-  Future<List<Job>> searchAdvanced(dynamic f) async {
-    return search(query: f?.query as String?, category: f?.category as String?);
+  Future<({bool hasMore, List<Job> jobs, int total})> searchAdvanced(dynamic f) async {
+    String? q;
+    String? cat;
+    try { q = f.query as String?; } catch (_) {}
+    try { cat = f.category as String?; } catch (_) {}
+    final list = await search(query: q, category: cat);
+    return (hasMore: false, jobs: list, total: list.length);
   }
 
   Stream<List<Job>> watchJobs({String? category}) {
