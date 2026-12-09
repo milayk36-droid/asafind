@@ -11,6 +11,7 @@ class Job {
   final String source;
   final bool isActive;
   final DateTime? createdAt;
+  final String? salary;
 
   const Job({
     required this.id,
@@ -25,6 +26,7 @@ class Job {
     required this.source,
     required this.isActive,
     this.createdAt,
+    this.salary,
   });
 
   factory Job.fromJson(Map<String, dynamic> json) {
@@ -43,6 +45,7 @@ class Job {
       createdAt: json['created_at'] != null
           ? DateTime.tryParse(json['created_at'].toString())
           : null,
+      salary: json['salary']?.toString(),
     );
   }
 
@@ -58,6 +61,7 @@ class Job {
       'apply_url': applyUrl,
       'source': source,
       'is_active': isActive,
+      'salary': salary,
     };
   }
 }
