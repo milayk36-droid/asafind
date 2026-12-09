@@ -1,1 +1,63 @@
-class Job { final String id,title,company,location,employmentType,workMode,source,category; final String? description,salary; Job({required this.id,required this.title,required this.company,required this.location,required this.employmentType,required this.workMode,required this.source,required this.category,this.description,this.salary}); factory Job.fromJson(Map<String,dynamic> j)=> Job(id:j['id'].toString(),title:j['title']??'',company:j['company']??'',location:j['location']??'',employmentType:j['employment_type']??'CDI',workMode:j['work_mode']??'Sur place',source:j['source']??'AsaFind',category:j['category']??'Emploi',description:j['description'],salary:j['salary']); }
+class Job {
+  final String id;
+  final String title;
+  final String company;
+  final String location;
+  final String category;
+  final String employmentType;
+  final String workMode;
+  final String description;
+  final String applyUrl;
+  final String source;
+  final bool isActive;
+  final DateTime? createdAt;
+
+  const Job({
+    required this.id,
+    required this.title,
+    required this.company,
+    required this.location,
+    required this.category,
+    required this.employmentType,
+    required this.workMode,
+    required this.description,
+    required this.applyUrl,
+    required this.source,
+    required this.isActive,
+    this.createdAt,
+  });
+
+  factory Job.fromJson(Map<String, dynamic> json) {
+    return Job(
+      id: (json['id'] ?? '').toString(),
+      title: (json['title'] ?? '').toString(),
+      company: (json['company'] ?? 'ONG / Entreprise').toString(),
+      location: (json['location'] ?? 'Madagascar').toString(),
+      category: (json['category'] ?? 'Emploi').toString(),
+      employmentType: (json['employment_type'] ?? '').toString(),
+      workMode: (json['work_mode'] ?? '').toString(),
+      description: (json['description'] ?? '').toString(),
+      applyUrl: (json['apply_url'] ?? '').toString(),
+      source: (json['source'] ?? '').toString(),
+      isActive: json['is_active'] == true,
+      createdAt: json['created_at'] != null
+          ? DateTime.tryParse(json['created_at'].toString())
+          : null,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'title': title,
+      'company': company,
+      'location': location,
+      'category': category,
+      'employment_type': employmentType,
+      'work_mode': workMode,
+      'description': description,
+      'apply_url': applyUrl,
+      'source': source,
+      'is_active': isActive,
+    };
+  }
+}
