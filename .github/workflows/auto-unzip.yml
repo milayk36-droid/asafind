@@ -1,0 +1,70 @@
+name: Auto-unzip uploads
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'uploads/*.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Trouver le ZIP uploade
+        id: find_zip
+        run: |
+          ZIP_FILE=$(ls -t uploads/*.zip | head -n 1)
+          echo "ZIP trouve : $ZIP_FILE"
+          echo "zip_file=$ZIP_FILE" >> "$GITHUB_OUTPUT"
+
+      - name: Verifier le ZIP (securite)
+        run: |
+          ZIP_FILE="${{ steps.find_zip.outputs.zip_file }}"
+          echo "Verification de $ZIP_FILE ..."
+          unzip -l "$ZIP_FILE"
+
+          if unzip -l "$ZIP_FILE" | grep -q '\.\./'; then
+            echo "ERREUR : chemin ../ interdit. STOP."
+            exit 1
+          fi
+
+          if unzip -l "$ZIP_FILE" | grep -q '\.github/workflows/'; then
+            echo "ERREUR : modification de .github/workflows/ interdite. STOP."
+            exit 1
+          fi
+
+          if unzip -l "$ZIP_FILE" | grep -iE -q '\.(exe|apk|sh|bat|ps1|dll)$'; then
+            echo "ERREUR : fichier executable interdit. STOP."
+            exit 1
+          fi
+
+          echo "ZIP OK - securite passee."
+
+      - name: Dezipper dans le projet
+        run: |
+          ZIP_FILE="${{ steps.find_zip.outputs.zip_file }}"
+          unzip -o "$ZIP_FILE"
+          rm -f "$ZIP_FILE"
+          git status --short
+
+      - name: Commit des fichiers dezippes
+        run: |
+          git config user.name "AsaFind Bot"
+          git config user.email "bot@asafind.mg"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Rien a commiter."
+          else
+            git commit -m "Auto-unzip : fichiers extraits de uploads/"
+            git push
+            echo "Commit pousse : fichiers en place."
+          fi
